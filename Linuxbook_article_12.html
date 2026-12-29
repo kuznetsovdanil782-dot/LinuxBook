@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Репозитории и универсальные пакеты</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Репозитории и универсальные пакеты</h1>
+                <p class="article-lead">Разница между официальными репозиториями, сторонними источниками, зависимостями и форматами вроде Flatpak, Snap и AppImage.</p>
+            </header>
+
+            <section class="article-section">
+                <p>Когда базовых утилит из стандартного набора дистрибутива не хватает, встаёт вопрос источников софта. В Linux выбор обычно идёт между официальными репозиториями, сторонними хранилищами и универсальными форматами поставки — каждый вариант по-разному влияет на стабильность системы, скорость обновлений и изоляцию приложений.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Официальные репозитории и сторонние источники</h2>
+                <p>Официальные репозитории — самый предсказуемый канал: пакеты собраны под конкретную ветку дистрибутива, проверены на совместимость версий библиотек и обновляются централизованно. Сторонние хранилища выручают, когда программа ещё не попала в основной поток или нужна свежая сборка, но повышают риск конфликтов зависимостей при очередном системном обновлении.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Проверка источников и зависимостей</span>
+                        <span class="code-card__tag">репозитории</span>
+                    </figcaption>
+                    <pre><code>$ grep -rn "^deb " /etc/apt/sources.list /etc/apt/sources.list.d/
+$ dnf repolist
+$ pacman -Si htop | grep -E "Repository|Depends On"</code></pre>
+                    <p class="code-card__note">
+                        Показывает подключённые репозитории и список зависимостей пакета до установки, чтобы заранее оценить влияние на систему.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Универсальные форматы и контейнеры</h2>
+                <p>Для графических программ, проприетарных клиентов и инструментов с жёсткими требованиями к версиям библиотек всё чаще используют форматы поверх базового слоя. Flatpak и Snap упаковывают приложение вместе с окружением выполнения и ограничивают доступ к системе через песочницу, а AppImage поставляется как единый переносимый файл. Расплата за изоляцию — больший размер на диске и иногда более сложная интеграция с темами или системными путями.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Работа с Flatpak рядом с пакетным менеджером</span>
+                        <span class="code-card__tag">flatpak</span>
+                    </figcaption>
+                    <pre><code>$ flatpak search obsidian
+$ flatpak install flathub md.obsidian.Obsidian
+$ flatpak list --app</code></pre>
+                    <p class="code-card__note">
+                        Ищет и ставит приложение из Flathub в изолированном окружении, не затрагивая системные библиотеки дистрибутива.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

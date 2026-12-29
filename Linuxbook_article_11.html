@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Пакетные менеджеры</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Пакетные менеджеры</h1>
+                <p class="article-lead">Как устанавливать, обновлять и удалять софт через терминал (apt, pacman, dnf) без поиска установочных файлов в интернете.</p>
+            </header>
+
+            <section class="article-section">
+                <p>В Linux программы редко ставят через случайные установщики из браузера: за это отвечает пакетный менеджер. Он связывается с репозиториями дистрибутива, проверяет цифровые подписи, сам подтягивает зависимости и раскладывает файлы по системе так, чтобы обновление или удаление не оставляло битых связей.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Как работает цикл установки и обновления</h2>
+                <p>Перед установкой или обновлением локальный индекс пакетов обычно синхронизируют с удалёнными репозиториями, чтобы клиент видел актуальные версии и адреса архивов. Поиск помогает уточнить имя пакета, установка разворачивает бинарники и службы, а удаление убирает сам пакет вместе с лишними зависимостями.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Базовые операции в трёх семействах</span>
+                        <span class="code-card__tag">apt / pacman / dnf</span>
+                    </figcaption>
+                    <pre><code># Debian / Ubuntu (apt)
+$ sudo apt update &amp;&amp; sudo apt install ripgrep
+$ sudo apt remove ripgrep
+
+# Arch Linux (pacman)
+$ sudo pacman -Syu ripgrep
+$ sudo pacman -Rns ripgrep
+
+# Fedora / RHEL (dnf)
+$ sudo dnf install ripgrep
+$ sudo dnf remove ripgrep</code></pre>
+                    <p class="code-card__note">
+                        Показывает типовые команды установки и удаления; в <code>pacman</code> флаг <code>-Syu</code> совмещает обновление баз, системы и установку.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Репозитории, зависимости и практическая осторожность</h2>
+                <p>Надёжность пакетного менеджера держится на согласованности источников. Смешивание несовместимых сторонних репозиториев или ручная закидка файлов в обход базы менеджера приводят к конфликтам библиотек. Для базовых утилит лучше держаться официальных репозиториев, а изолированные или свежие приложения при необходимости выносить в контейнеры либо универсальные форматы вроде Flatpak и Snap.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Проверка версии и источника пакета</span>
+                        <span class="code-card__tag">поиск и статус</span>
+                    </figcaption>
+                    <pre><code>$ apt-cache policy curl
+$ pacman -Qi curl
+$ dnf info curl</code></pre>
+                    <p class="code-card__note">
+                        Позволяет сверить установленную версию, репозиторий и статус пакета до обновления или удаления.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

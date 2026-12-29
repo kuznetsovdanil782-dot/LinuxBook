@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Эмулятор терминала и оболочки</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Эмулятор терминала и оболочки</h1>
+                <p class="article-lead">Как устроены tty, псевдотерминалы (pts), разница между интерактивной, неинтерактивной и login-оболочкой, а также настройка окружения через ~/.bashrc или ~/.zshrc.</p>
+            </header>
+
+            <section class="article-section">
+                <p>Когда вы открываете окно командной строки в Linux, работают сразу два слоя, которые часто объединяют в одно слово. Эмулятор терминала отвечает за отрисовку символов, шрифты, цвета и передачу нажатий клавиш, а оболочка вроде Bash или Zsh читает введённые строки, разбирает переменные и запускает нужные программы.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Каналы связи: tty и псевдотерминалы (pts)</h2>
+                <p>В классическом Unix за текстовый ввод-вывод отвечали аппаратные терминалы и виртуальные консоли с устройством tty. В графическом сеансе каждый открытый экземпляр Alacritty, foot, GNOME Terminal или Konsole получает пару псевдотерминала pts: ведущая сторона связана с окном, а ведомая выглядит для запущенной программы как обычный терминальный файл. Благодаря этому утилитам не важно, запущены они по SSH, в окне рабочего стола или на текстовой консоли переключения Ctrl+Alt+F3.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Устройство текущего канала ввода-вывода</span>
+                        <span class="code-card__tag">tty / pts</span>
+                    </figcaption>
+                    <pre><code>$ tty
+/dev/pts/2
+
+$ ps -o pid,tty,comm -p $$
+  PID TT       COMMAND
+ 9412 pts/2    zsh</code></pre>
+                    <p class="code-card__note">
+                        Показывает, что текущая оболочка привязана к псевдотерминалу <code>pts/2</code>, а не к аппаратной консоли.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Режимы оболочки и файлы конфигурации</h2>
+                <p>Поведение оболочки зависит от способа запуска. Login-оболочка стартует при входе в сеанс (например, по SSH или в текстовой консоли) и подтягивает глобальные профили вместе с ~/.profile или ~/.zprofile. Интерактивная оболочка ждёт ручного ввода и читает ~/.bashrc или ~/.zshrc, а неинтерактивная выполняет скрипты и команды извне, стараясь не тратить время на приглашения и подсказки.</p>
+                <p>На практике переменные окружения вроде PATH или EDITOR, псевдонимы (alias) и параметры истории удобно раскладывать по назначению: базовые пути и экспорт переменных держать в профиле входа, а настройки приглашения, автодополнения и горячих клавиш — в ~/.bashrc или ~/.zshrc. После правки конфигурацию можно перечитать в текущем окне без перезапуска сеанса.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Настройка окружения и проверка режима</span>
+                        <span class="code-card__tag">~/.bashrc / ~/.zshrc</span>
+                    </figcaption>
+                    <pre><code>$ echo 'export EDITOR=nvim' &gt;&gt; ~/.bashrc
+$ alias ll='ls -la --color=auto'
+$ source ~/.bashrc
+
+$ [[ $- == *i* ]] &amp;&amp; echo "interactive" || echo "non-interactive"
+interactive</code></pre>
+                    <p class="code-card__note">
+                        Добавляет переменную редактора, задаёт псевдоним, применяет файл конфигурации через <code>source</code> и проверяет интерактивный флаг оболочки.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Документация сообщества и вопросы</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">>_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Документация сообщества и вопросы</h1>
+                <p class="article-lead">Как использовать Arch Wiki и руководства дистрибутивов, а также оформлять понятные технические вопросы.</p>
+            </header>
+
+            <section class="article-section">
+                <p>Когда локальных страниц man и системных логов не хватает, на первый план выходит документация сообщества. В экосистеме Linux ответы на большинство проблем уже разобраны — вопрос лишь в том, где искать и как сформулировать запрос так, чтобы получить точный диагноз, а не догадки.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Arch Wiki и документация дистрибутивов</h2>
+                <p>Arch Wiki давно стала эталонным справочником далеко за пределами Arch Linux. Её ценность в том, что статьи описывают не только готовые команды, но и архитектуру подсистемы, порядок загрузки, подводные камни и взаимосвязи между пакетами. Даже если вы сидите на Debian, Fedora или Ubuntu, разделы про systemd, PipeWire, Wayland, файловые системы или сетевые стеки почти всегда помогают понять суть проблемы, а поправку стоит делать только на имена пакетов и пути конфигурации конкретного дистрибутива.</p>
+                <p>Рядом держат официальные руководства своего семейства, трекеры багов и документацию апстрима. Перед тем как править конфиг по совету с форума, полезно сверить дату заметки и версию компонента: в Linux многие старые рецепты устаревают быстрее, чем кажется.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Сбор базового контекста перед поиском</span>
+                        <span class="code-card__tag">система и версии</span>
+                    </figcaption>
+                    <pre><code>$ cat /etc/os-release | head -n 4
+$ uname -r
+$ systemctl --version | head -n 1</code></pre>
+                    <p class="code-card__note">
+                        Показывает дистрибутив, версию ядра и реализацию инициализации — эти три строки сразу отсекают несовместимые инструкции из поиска.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Как оформлять вопросы, чтобы на них отвечали</h2>
+                <p>Хороший вопрос экономит время обеим сторонам и почти всегда ускоряет решение. Вместо пересказа впечатлений вроде «всё сломалось после обновления» стоит указать точную цель, последовательность действий, ожидаемый результат и фактический вывод ошибки с контекстом. Если проблема воспроизводится в конкретном окружении, важно сразу пометить разницу между графической сессией, SSH и текстовой консолью.</p>
+                <p>Отдельный признак зрелого обращения — перечисление того, что вы уже проверили: журналы, конфиги, права доступа или откат последнего изменения. Длинные простыни логов лучше обрезать до релевантного фрагмента или выносить в отдельный вложенный отчёт, а чувствительные данные вроде токенов, ключей и внутренних адресов — заменять перед публикацией.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Каркас воспроизводимого отчёта о проблеме</span>
+                        <span class="code-card__tag">шаблон вопроса</span>
+                    </figcaption>
+                    <pre><code>Система: Fedora 43, ядро 6.17.x, GNOME (Wayland)
+Задача: поднять локальный юнит wireguard после обновления
+Что сделал: sudo systemctl restart wg-quick@wg0
+Результат: exit code 1, RTNETLINK answers: File exists
+Что проверял: ip addr show wg0, journalctl -u wg-quick@wg0 -n 20</code></pre>
+                    <p class="code-card__note">
+                        Короткий каркас сразу даёт собеседнику среду, команду, точный код ошибки и уже выполненные проверки.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

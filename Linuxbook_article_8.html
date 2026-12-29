@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Продуктивная работа в командной строке</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Продуктивная работа в командной строке</h1>
+                <p class="article-lead">Автодополнение, история команд (history, Ctrl+R), перенаправление потоков (|, &gt;, &gt;&gt;), горячие клавиши и запуск фоновых задач.</p>
+            </header>
+
+            <section class="article-section">
+                <p>Скорость работы в терминале растёт не от заучивания редких флагов, а от привычки перекладывать механику на саму оболочку. Автодополнение снимает опечатки в путях, история избавляет от повторного набора сложных запросов, конвейеры собирают отчёты на лету, а управление задачами позволяет не блокировать окно долгими процессами.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Автодополнение, история и потоки</h2>
+                <p>Клавиша Tab дописывает имена каталогов, исполняемых файлов и аргументов, а при нескольких совпадениях показывает список вариантов. Команда history поднимает прошлые запуски, а Ctrl+R запускает поиск по подстроке внутри журнала, позволяя быстро найти нужную команду без прокрутки.</p>
+                <p>Соединять утилиты помогает конвейер |: стандартный вывод левой программы становится входом для правой. Операторы &gt; и &gt;&gt; отправляют результат в файл — первый перезаписывает содержимое, второй дописывает в конец, сохраняя прежние записи.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">История, конвейер и запись в файл</span>
+                        <span class="code-card__tag">history / | / &gt; / &gt;&gt;</span>
+                    </figcaption>
+                    <pre><code>$ history | grep "systemctl" | tail -n 3
+  512  sudo systemctl daemon-reload
+  513  sudo systemctl status ssh
+  514  sudo systemctl restart ssh
+
+$ journalctl -u ssh -n 20 &gt; /tmp/ssh.log
+$ date --iso-8601=seconds &gt;&gt; /tmp/ssh.log</code></pre>
+                    <p class="code-card__note">
+                        Фильтрует историю через <code>|</code>, сохраняет журнал в <code>/tmp/ssh.log</code> через <code>&gt;</code> и дописывает метку времени через <code>&gt;&gt;</code>.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Горячие клавиши и фоновые задачи</h2>
+                <p>Правка строки без мыши экономит секунды на каждом шаге: Ctrl+A и Ctrl+E переносят курсор в начало и конец строки, Ctrl+W удаляет слово слева, Ctrl+L очищает экран, а Ctrl+C прерывает текущий процесс.</p>
+                <p>Если команду не нужно держать на переднем плане, символ &amp; в конце запускает её сразу в фоне. Уже запущенный процесс можно приостановить сочетанием Ctrl+Z, посмотреть список через jobs, вернуть на передний план командой fg или возобновить в фоне через bg.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Управление фоновыми заданиями</span>
+                        <span class="code-card__tag">jobs / fg / bg</span>
+                    </figcaption>
+                    <pre><code>$ find /var/log -name "*.log" &gt; /tmp/found.txt &amp;
+[1] 18240
+$ jobs
+[1]+  Running                 find /var/log -name "*.log" &gt; /tmp/found.txt &amp;
+$ fg %1</code></pre>
+                    <p class="code-card__note">
+                        Запускает поиск в фоне с выводом номера задания, проверяет очередь через <code>jobs</code> и возвращает задание на передний план.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

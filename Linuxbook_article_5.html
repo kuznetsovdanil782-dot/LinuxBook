@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Основы командной строки</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">>_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Основы командной строки</h1>
+                <p class="article-lead">Что такое терминал, консоль и командная оболочка (Bash, Zsh).</p>
+            </header>
+
+            <section class="article-section">
+                <p>Когда новички открывают чёрное окно в Linux, они часто смешивают три разных понятия: терминал, консоль и оболочку. На практике это три уровня одного конвейера ввода-вывода, где каждый отвечает за свой участок. Если не путать их роли, становится понятнее, почему команды работают одинаково по SSH, в окне рабочего стола и на аварийном экране без графики.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Консоль и терминал: от железа к эмулятору</h2>
+                <p>В ранних вычислительных системах консоль была физическим рабочим местом с монитором и клавиатурой, подключённым напрямую к машине, а терминалом называли удалённый аппарат — например, телетайп или текстовый дисплей по последовательному кабелю. В современном Linux физическая консоль осталась в виде виртуальных текстовых экранов (обычно переключаемых сочетаниями вроде Ctrl+Alt+F3), которые ядро держит рядом с графическим сеансом.</p>
+                <p>Эмулятор терминала — это уже обычная графическая программа внутри рабочего стола (Alacritty, foot, GNOME Terminal, Konsole). Она рисует сетку символов, принимает нажатия клавиш и передаёт их в псевдотерминал (pts), тогда как аппаратные и виртуальные текстовые экраны работают через tty. С точки зрения запущенной программы разница почти незаметна: оба интерфейса дают стандартные потоки ввода, вывода и ошибок.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Проверка текущего канала и сессии</span>
+                        <span class="code-card__tag">пример вывода</span>
+                    </figcaption>
+                    <pre><code>$ tty
+/dev/pts/1
+
+$ loginctl show-session "$XDG_SESSION_ID" -p Type -p TTY
+Type=wayland
+TTY=tty2</code></pre>
+                    <p class="code-card__note">
+                        Строки с <code>$</code> — ввод в терминале, остальные — ответ системы: окно работает через псевдотерминал <code>pts/1</code> внутри сессии <code>tty2</code>.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Командная оболочка: Bash, Zsh и режимы запуска</h2>
+                <p>Сам терминал не умеет «понимать» команды вроде ls или grep — он лишь пересылает байты программе, запущенной внутри него. Эту роль берёт на себя командная оболочка: она читает строку, разбирает переменные и подстановки, запускает нужные утилиты и возвращает результат. Историческим стандартом большинства дистрибутивов остаётся Bash, а Zsh популярен за счёт гибкого автодополнения, тем и более тонкой настройки интерактивного сценария.</p>
+                <p>Поведение оболочки зависит от того, как именно её вызвали. Login-оболочка запускается при входе в сеанс (например, по SSH или в текстовой консоли) и читает глобальные профили и файлы вроде ~/.profile или ~/.zprofile. Интерактивная оболочка ждёт ввода пользователя и подхватывает настройки вроде ~/.bashrc или ~/.zshrc, а неинтерактивная выполняет скрипты или команды извне и обычно пропускает часть интерактивных украшений, чтобы старт оставался быстрым и предсказуемым.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Оболочка и режим запуска</span>
+                        <span class="code-card__tag">bash / zsh</span>
+                    </figcaption>
+                    <pre><code>$ echo "$SHELL"
+/bin/zsh
+
+$ [[ -o login ]] && echo "login" || echo "non-login"
+non-login
+
+$ [[ $- == *i* ]] && echo "interactive" || echo "non-interactive"
+interactive</code></pre>
+                    <p class="code-card__note">
+                        Показывает активную оболочку по умолчанию и два флага: запущена ли она при входе в систему (<code>login</code>) и ждёт ли ручного ввода (<code>interactive</code>).
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

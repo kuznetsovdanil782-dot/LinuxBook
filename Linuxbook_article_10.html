@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Управление правами</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Управление правами</h1>
+                <p class="article-lead">Как устроены права на чтение, запись и выполнение (rwx) и как их менять с помощью chmod и chown.</p>
+            </header>
+
+            <section class="article-section">
+                <p>В Linux права доступа привязаны не к имени окна или интерфейса, а к каждому объекту в файловой системе. Любой файл или каталог имеет владельца (пользователя), привязанную группу и три набора разрешений: для владельца, для участников группы и для всех остальных. Такой механизм защищает общие сервера и личные рабочие папки без сложных списков контроля доступа для большинства задач.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Как устроены права rwx</h2>
+                <p>Три базовые категории прав читаются одинаково, но для файлов и каталогов их смысл немного отличается. Чтение (r) позволяет посмотреть содержимое файла или перечислить имена внутри каталога. Запись (w) даёт право изменять файл, а для каталога — создавать, переименовывать и удалять записи внутри него (при наличии прав на сам каталог). Выполнение (x) разрешает запускать файл как программу или скрипт, а для каталога означает право «заходить» внутрь него и обращаться к объектам по пути.</p>
+                <p>В выводе ls -l эти права идут подряд после символа типа объекта: первые три буквы описывают владельца, следующие три — группу, последние — остальных. На практике их удобно переводить в восьмеричную запись, где r=4, w=2, x=1: например, 644 даёт чтение и запись владельцу и только чтение остальным, а 755 добавляет право выполнения для скриптов и каталогов.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Просмотр прав и владельцев</span>
+                        <span class="code-card__tag">ls -l</span>
+                    </figcaption>
+                    <pre><code>$ ls -l deploy.sh config.json
+-rw-r--r-- 1 neme devs  412 Dec 30 04:10 config.json
+-rwxr-xr-x 1 neme devs 1280 Dec 30 04:11 deploy.sh</code></pre>
+                    <p class="code-card__note">
+                        <code>config.json</code> имеет режим <code>644</code> (владелец — <code>neme</code>, группа — <code>devs</code>), а <code>deploy.sh</code> — <code>755</code> с флагом выполнения.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Изменение прав через chmod и владельца через chown</h2>
+                <p>Команда chmod меняет сами биты доступа. Символьный стиль удобен для точечных правок (chmod u+x script.sh добавляет запуск владельцу, chmod g-w file снимает запись у группы), а числовой — когда нужно выставить точный шаблон целиком. В каталогах со скриптами или проектами важно не забывать про рекурсивный флаг -R, но применять его к корню или системным папкам опасно: можно случайно снять x с директорий и заблокировать доступ.</p>
+                <p>Команда chown меняет владельца и при необходимости группу объекта (chown user:group path). Обычно её вызывают через sudo, когда нужно передать каталог веб-серверу, службе или другому аккаунту после ручного копирования файлов.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Обновление прав и владельца</span>
+                        <span class="code-card__tag">chmod / chown</span>
+                    </figcaption>
+                    <pre><code>$ chmod +x deploy.sh
+$ chmod 600 ~/.ssh/id_ed25519
+$ sudo chown -R www-data:www-data /var/www/site</code></pre>
+                    <p class="code-card__note">
+                        Делает скрипт исполняемым, закрывает приватный ключ только для владельца и передаёт каталог сайта учётной записи веб-сервера.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

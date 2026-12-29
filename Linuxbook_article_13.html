@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Справка и системные логи</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Справка и системные логи</h1>
+                <p class="article-lead">Как быстро проверять флаги через --help и man, а также читать журналы systemd и файлы в /var/log.</p>
+            </header>
+
+            <section class="article-section">
+                <p>Самостоятельная работа в Linux держится на двух привычках: уметь быстро проверить синтаксис утилиты до запуска и прочитать реальный журнал событий, когда что-то пошло не так. Встроенная документация и логи избавляют от гадания и помогают понять причину сбоя по факту, а не по догадкам.</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Быстрая справка: --help и man</h2>
+                <p>Флаг --help (иногда короткий -h) нужен для мгновенной сверки: он выводит список основных опций и примеров прямо в терминал, не уводя в отдельный экран. Когда нужен полный разбор поведения, форматов файлов, кодов возврата и граничных случаев, открывают страницы руководства через man. Внутри man работают те же клавиши навигации, что и в пейджере: стрелки и Space для прокрутки, / для поиска по тексту, n для следующего совпадения и q для выхода.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Краткая подсказка и руководство</span>
+                        <span class="code-card__tag">--help / man</span>
+                    </figcaption>
+                    <pre><code>$ tar --help | head -n 12
+$ man 5 sshd_config
+$ man -k "mount"</code></pre>
+                    <p class="code-card__note">
+                        Показывает быстрый срез флагов, открывает пятый раздел руководства (форматы конфигов) и ищет страницы по ключевому слову.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Системные логи: journalctl и файлы в /var/log</h2>
+                <p>Если служба не стартует или система ведёт себя странно, первым делом смотрят журналы. В дистрибутивах с systemd основной инструмент — journalctl: он собирает структурированные записи ядра, демонов и пользовательских юнитов, позволяя фильтровать их по времени, приоритету и конкретному сервису.</p>
+                <p>Текстовые файлы в /var/log по-прежнему встречаются — например, логи веб-серверов, почтовых систем или дистрибутивов без systemd. На практике их удобно читать с конца с помощью tail -n или следить за новыми строками в реальном времени через tail -f, а затем сужать выборку поиском по ключевым словам.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Чтение и фильтрация журналов</span>
+                        <span class="code-card__tag">journalctl / /var/log</span>
+                    </figcaption>
+                    <pre><code>$ sudo journalctl -u ssh -n 30 --no-pager
+$ sudo journalctl -p err -b
+$ sudo tail -n 50 /var/log/syslog</code></pre>
+                    <p class="code-card__note">
+                        Выводит последние записи службы <code>ssh</code>, все ошибки с начала текущей загрузки (<code>-b</code>) и хвост классического лога в <code>/var/log</code>.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>

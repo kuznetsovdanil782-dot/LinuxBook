@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxBook - Базовые команды</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">&gt;_LinuxBook</a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a class="home" href="index.html">home</a>
+            <a class="directory" href="index.html#directory">directory</a>
+            <a class="about" href="index.html#about">about us</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-header">
+                <h1>Базовые команды</h1>
+                <p class="article-lead">Навигация по папкам (pwd, ls, cd), работа с файлами (cp, mv, rm, mkdir) и чтение текста (cat, less).</p>
+            </header>
+
+            <section class="article-section">
+                <p>Большая часть повседневной работы в терминале сводится к десятку коротких утилит. Они не требуют сложных флагов, но задают ритм: вы проверяете, где находитесь, смотрите список объектов, переносите файлы и читаете конфиги без открытия тяжёлых редакторов[cite: 2].</p>
+            </section>
+
+            <section class="article-section">
+                <h2>Навигация по каталогам: pwd, ls и cd</h2>
+                <p>Команда <code>pwd</code> печатает абсолютный путь текущего каталога, чтобы не потеряться после пары переходов. <code>ls</code> показывает содержимое папки (с флагом <code>-la</code> видны права, размеры и скрытые файлы вроде <code>.bashrc</code>), а <code>cd</code> меняет рабочую директорию: <code>cd ..</code> поднимает на уровень выше, а <code>cd ~</code> возвращает в домашний каталог[cite: 2].</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Ориентация и переходы</span>
+                        <span class="code-card__tag">pwd / ls / cd</span>
+                    </figcaption>
+                    <pre><code>$ pwd
+/home/neme/Projects/LinuxBook
+$ ls -la
+drwxr-xr-x 2 neme neme 4096 Dec 30 04:10 assets
+-rw-r--r-- 1 neme neme 2140 Dec 30 04:12 index.html
+$ cd assets/css && pwd
+/home/neme/Projects/LinuxBook/assets/css</code></pre>
+                    <p class="code-card__note">
+                        Показывает текущий путь, детальный список файлов и переход в подкаталог с проверкой результата.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Работа с файлами и папками: mkdir, cp, mv, rm</h2>
+                <p><code>mkdir</code> создаёт каталоги (флаг <code>-p</code> сразу строит всю цепочку вложенных папок). <code>cp</code> копирует файлы, а для директорий требует <code>-r</code>. <code>mv</code> одновременно переносит и переименовывает объекты в пределах одной или разных файловых систем. Команда <code>rm</code> удаляет файлы без корзины: при работе с <code>rm -r</code> или <code>-f</code> стоит дважды проверять путь, особенно если в строке есть подстановки.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Создание, копирование и перенос</span>
+                        <span class="code-card__tag">mkdir / cp / mv / rm</span>
+                    </figcaption>
+                    <pre><code>$ mkdir -p draft/notes
+$ cp index.html draft/index.bak.html
+$ mv draft/index.bak.html draft/notes/
+$ rm draft/notes/index.bak.html</code></pre>
+                    <p class="code-card__note">
+                        Создаёт вложенную структуру, делает резервную копию, переносит её и удаляет временный файл.
+                    </p>
+                </figure>
+            </section>
+
+            <section class="article-section">
+                <h2>Чтение текста: cat и less</h2>
+                <p><code>cat</code> выводит файл целиком прямо в поток — это удобно для коротких конфигов, склейки файлов или передачи текста по конвейеру. Для больших логов и документации лучше подходит <code>less</code>: он открывает постраничный просмотр с прокруткой, поиском через <code>/</code> и выходом по <code>q</code>, не забивая экран.</p>
+                <figure class="code-card">
+                    <figcaption class="code-card__head">
+                        <span class="code-card__title">Быстрый просмотр и пейджер</span>
+                        <span class="code-card__tag">cat / less</span>
+                    </figcaption>
+                    <pre><code>$ cat /etc/hostname
+neme-linux
+$ less /var/log/syslog</code></pre>
+                    <p class="code-card__note">
+                        <code>cat</code> мгновенно печатает короткое значение, а <code>less</code> позволяет безопасно листать длинный журнал.
+                    </p>
+                </figure>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 LinuxBook (v1.1) · CC BY-SA 4.0</p>
+    </footer>
+</body>
+</html>
